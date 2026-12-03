@@ -131,5 +131,6 @@
       "**routine under voxlab/ prefix**: `gh issue`/`gh pr` operations against retrolab-inc/voxlab; `bun run dev`/`lint`/`format`/`typecheck`/`build` at repo root; `cd apps/web && bun run dev` / `cd apps/api && go run ./cmd/server`; Go builds/tests/vet under apps/api"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "viewMode": "focus"
 }
