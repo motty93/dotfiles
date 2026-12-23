@@ -30,6 +30,7 @@ claude.ai の Artifact は既定で非公開で、共有メニューを操作し
 
 1. 載せるかと、どちらのサイトかを決める
 2. リポジトリの決まったパスに HTML を置く（スクラッチパッドに書いてからコピーせず、直接書く）
+   - ラジオボタンやテキストエリアの値を残したいページは、`template.html` をコピーして作る。保存は htmx、画面の中の状態は Alpine（詳しくは README）
 3. メタデータを入れる。claude.ai でも公開している資料は `artifact-url` にその URL も入れる
 4. `npm run index` で索引を作り直し、出た警告を潰す。索引は手で書かない
 5. `npm run dev`（非公開側は `npm run dev:private`）で開き、崩れとリンク切れを直す
@@ -38,6 +39,7 @@ claude.ai の Artifact は既定で非公開で、共有メニューを操作し
 ## 罠
 
 - 非公開サイトの URL を人に渡す前に、ログアウトした状態のブラウザで開き、ログイン画面に移ることを確かめる。Access は Worker 単位の設定なので、管理画面で外れていても見た目では気づけない
-- 索引は生成物で git に入らない。Cloudflare 側の Build command（`npm run index`）が外れていると、索引だけ無いサイトになる
+- 索引と各サイトの `lib/` は生成物で git に入らない。Cloudflare 側の Build command（`npm run index`）が外れていると、索引も htmx・Alpine も無いサイトになる
+- Artifact 用に書いた HTML をそのまま置かない。doctype・charset・head が無いと文字化けしてスタイルも崩れる（claude.ai は公開時に包んでいる）。`npm run index` の警告で分かる
 - 急ぐときだけ手元から `npm run deploy` を使う。その前に `npx wrangler whoami` で個人アカウントに入っていることを確かめる（会社のアカウントへ誤って出さないため）
 - 索引づくりは Node で書いてある。テキスト処理に Python を使わない
