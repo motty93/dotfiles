@@ -59,3 +59,8 @@ command = "vim"
 
 [ui]
 agent_panel_sort = "spaces"
+
+# マウスを herdr が横取りせず、ホスト側の Windows Terminal に処理させる
+# (Ctrl+クリックで OSC 8 のリンクを Windows の既定ブラウザで開くため)
+# 代償: サイドバークリックでの workspace 切替・ペイン境界のドラッグ・右クリックメニューが無効
+mouse_capture = false
